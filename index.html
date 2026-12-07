@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>おかいもの れんしゅう</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- 1ページ目：スタート画面 -->
+    <section id="page-1" class="screen active" aria-label="はじめる がめん">
+      <div class="start-card">
+        <div class="start-illustration" aria-hidden="true">
+          <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="25" y="42" width="170" height="92" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5"/>
+            <path d="M55 42C55 20 82 14 110 14C138 14 165 20 165 42" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="72" cy="88" r="22" fill="#FDE68A" stroke="#D97706" stroke-width="4"/>
+            <text x="72" y="96" text-anchor="middle" font-size="20" font-weight="bold" fill="#92400E">100</text>
+            <circle cx="148" cy="86" r="26" fill="#BBF7D0" stroke="#16A34A" stroke-width="4"/>
+            <path d="M138 86L146 94L160 78" stroke="#15803D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="24" r="6" fill="#F472B6"/>
+            <circle cx="178" cy="22" r="7" fill="#38BDF8"/>
+            <circle cx="195" cy="60" r="5" fill="#A78BFA"/>
+          </svg>
+        </div>
+        <h1 class="start-title">おかいもの れんしゅう</h1>
+        <p class="start-sub">500えん で すきな もの を えらぼう！</p>
+        <button id="btn-start" class="btn btn-primary btn-giant" type="button">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#ffffff" fill-opacity="0.25"/><path d="M19 15L34 24L19 33V15Z" fill="#ffffff"/></svg>
+          </span>
+          <span>たっぷして はじめる</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2ページ目：作業班メニュー -->
+    <section id="page-2" class="screen" aria-label="はん を えらぶ がめん">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h2 class="page-heading">どの はん に いく？</h2>
+        </div>
+        <div id="p2-cart-badge" class="cart-pill hidden">
+          <button id="btn-p2-to-cart" class="btn-pill" type="button">
+            <span class="pill-icon" aria-hidden="true">🛒</span>
+            <span id="p2-cart-summary">0こ 0えん</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="group-menu" class="group-grid">
+        <!-- JSで5班を生成 -->
+      </div>
+    </section>
+
+    <!-- 3ページ目：選択された班のカタログ（B案） -->
+    <section id="page-3" class="screen" aria-label="かたろぐ を みる がめん">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button id="btn-p3-back" class="btn btn-back" type="button">
+            <span aria-hidden="true">⬅</span>
+            <span>もどる</span>
+          </button>
+          <h2 id="p3-group-title" class="page-heading"></h2>
+        </div>
+        <div id="p3-page-tabs" class="page-tabs">
+          <!-- 複数ページある班の「1まいめ」「2まいめ」ボタン -->
+        </div>
+      </header>
+
+      <p class="guide-banner">
+        <span aria-hidden="true">👆</span>
+        <span>ほしい もの の しゃしん を たっぷ してね！</span>
+      </p>
+
+      <div class="catalog-viewer-wrap">
+        <div id="catalog-stage" class="catalog-stage">
+          <img id="catalog-page-img" src="" alt="かたろぐ" />
+          <div id="catalog-hotspots" class="catalog-hotspots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4ページ目：個数と値段（A案） -->
+    <section id="page-4" class="screen" aria-label="かず を きめる がめん">
+      <header class="top-bar">
+        <h2 class="page-heading">いくつ かう？</h2>
+        <div id="p4-cart-status" class="budget-mini"></div>
+      </header>
+
+      <div class="item-detail-card">
+        <div class="item-photo-box">
+          <img id="p4-item-img" src="" alt="" />
+        </div>
+        <div class="item-info-box">
+          <div id="p4-group-badge" class="group-chip"></div>
+          <h3 id="p4-item-name" class="detail-item-name"></h3>
+          <p id="p4-item-price" class="detail-item-price"></p>
+
+          <div class="qty-picker">
+            <button id="btn-p4-minus" class="btn-qty btn-qty-minus" type="button" aria-label="へらす">−</button>
+            <div class="qty-display">
+              <span id="p4-qty-num" class="qty-num">1</span>
+              <span class="qty-unit">こ</span>
+            </div>
+            <button id="btn-p4-plus" class="btn-qty btn-qty-plus" type="button" aria-label="ふやす">＋</button>
+          </div>
+
+          <div class="subtotal-box">
+            <span class="subtotal-label">この もの の ねだん：</span>
+            <span id="p4-subtotal" class="subtotal-value">0えん</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bottom-actions">
+        <button id="btn-p4-more" class="btn btn-secondary btn-large" type="button">
+          <span aria-hidden="true">🛍️</span>
+          <span>もっと えらぶ</span>
+        </button>
+        <button id="btn-p4-finish" class="btn btn-primary btn-large" type="button">
+          <span aria-hidden="true">✅</span>
+          <span>おわりに する</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- 5ページ目：確認・合計金額・500円チェック -->
+    <section id="page-5" class="screen" aria-label="えらんだ もの を たしかめる がめん">
+      <header class="top-bar">
+        <h2 class="page-heading">えらんだ もの</h2>
+        <div class="budget-tag">500えん まで</div>
+      </header>
+
+      <div id="p5-items-list" class="cart-list">
+        <!-- JSで選んだ製品一覧（写真＋ひらがな＋個数増減）を生成 -->
+      </div>
+
+      <div id="p5-total-panel" class="total-panel">
+        <div class="total-row">
+          <span class="total-label">ごうけい：</span>
+          <span id="p5-total-amount" class="total-amount">0えん</span>
+        </div>
+        <p id="p5-over-msg" class="over-msg hidden">
+          ⚠️ 500えん を こえているよ！（<span id="p5-over-diff">0</span>えん おーばー）
+          <br />かず を へらしてね
+        </p>
+        <p id="p5-empty-msg" class="empty-msg hidden">
+          まだ なにも えらんでいないよ
+        </p>
+      </div>
+
+      <footer class="bottom-actions">
+        <button id="btn-p5-retry" class="btn btn-secondary btn-large" type="button">
+          <span aria-hidden="true">↩️</span>
+          <span>やりなおす</span>
+        </button>
+        <button id="btn-p5-ok" class="btn btn-success btn-large" type="button">
+          <span aria-hidden="true">⭕</span>
+          <span>これでOK</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- 6ページ目：名前入力と送信 -->
+    <section id="page-6" class="screen" aria-label="なまえ を いれる がめん">
+      <header class="top-bar">
+        <button id="btn-p6-back" class="btn btn-back" type="button">
+          <span aria-hidden="true">⬅</span>
+          <span>もどる</span>
+        </button>
+        <h2 class="page-heading">なまえ を いれてね</h2>
+      </header>
+
+      <div class="name-display-area">
+        <input
+          id="name-input"
+          class="name-input"
+          type="text"
+          placeholder="ここに なまえ が でるよ"
+          autocomplete="off"
+        />
+        <div class="name-edit-tools">
+          <button id="btn-mod-dakuten" class="btn-mod" type="button" title="てんてん">゛</button>
+          <button id="btn-mod-handakuten" class="btn-mod" type="button" title="まる">゜</button>
+          <button id="btn-mod-small" class="btn-mod" type="button" title="ちいさく">っゃ</button>
+          <button id="btn-name-space" class="btn-mod btn-mod-wide" type="button">すぺーす</button>
+          <button id="btn-name-backspace" class="btn-mod btn-mod-warn" type="button">1もじ けす</button>
+          <button id="btn-name-clear" class="btn-mod btn-mod-danger" type="button">ぜんぶ けす</button>
+        </div>
+      </div>
+
+      <!-- 3つの入力方法タブ -->
+      <div class="input-mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="gojuon" type="button">
+          <span aria-hidden="true">⌨️</span>
+          <span>50おん ぼたん</span>
+        </button>
+        <button class="mode-tab" data-mode="voice" type="button">
+          <span aria-hidden="true">🎤</span>
+          <span>こえで いれる</span>
+        </button>
+        <button class="mode-tab" data-mode="handwriting" type="button">
+          <span aria-hidden="true">✏️</span>
+          <span>てがきで いれる</span>
+        </button>
+      </div>
+
+      <!-- モード1: 50音ボタン -->
+      <div id="mode-gojuon" class="input-panel active">
+        <div id="gojuon-grid" class="gojuon-grid"></div>
+      </div>
+
+      <!-- モード2: 音声入力 -->
+      <div id="mode-voice" class="input-panel">
+        <div class="voice-box">
+          <button id="btn-voice-start" class="btn-voice" type="button">
+            <span class="voice-mic" aria-hidden="true">🎤</span>
+            <span id="voice-btn-label">おして なまえ を いってね</span>
+          </button>
+          <p id="voice-status" class="voice-status">ぼたん を おして はなしてね</p>
+        </div>
+      </div>
+
+      <!-- モード3: 手書き入力 -->
+      <div id="mode-handwriting" class="input-panel">
+        <div class="hw-layout">
+          <div class="hw-canvas-col">
+            <div class="hw-canvas-wrap">
+              <canvas id="hw-canvas" width="280" height="280"></canvas>
+              <div class="hw-crosshair" aria-hidden="true"></div>
+            </div>
+            <div class="hw-canvas-actions">
+              <button id="btn-hw-undo" class="btn btn-secondary" type="button">1かく もどす</button>
+              <button id="btn-hw-clear" class="btn btn-secondary" type="button">かきなおす</button>
+            </div>
+          </div>
+          <div class="hw-candidates-col">
+            <p class="hw-guide">かいた もじ に ちかい もの を たっぷ してね：</p>
+            <div id="hw-candidates" class="hw-candidates">
+              <span class="hw-empty-hint">ひだり の わく に ひらがな を 1もじ かいてね</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="submit-footer">
+        <button id="btn-submit" class="btn btn-primary btn-giant hidden" type="button">
+          <span aria-hidden="true">📨</span>
+          <span>そうしん する</span>
+        </button>
+        <p id="submit-status" class="submit-status hidden"></p>
+      </footer>
+    </section>
+
+    <!-- 7ページ目：送信完了画面 -->
+    <section id="page-7" class="screen" aria-label="おわり の がめん">
+      <div class="done-card">
+        <div class="done-illustration" aria-hidden="true">
+          <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="90" cy="75" r="56" fill="#DCFCE7" stroke="#22C55E" stroke-width="6"/>
+            <circle cx="90" cy="75" r="40" stroke="#16A34A" stroke-width="5" stroke-dasharray="10 6"/>
+            <path d="M68 77L83 92L115 58" stroke="#15803D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="36" r="8" fill="#FBBF24"/>
+            <circle cx="152" cy="34" r="9" fill="#F472B6"/>
+            <circle cx="28" cy="118" r="7" fill="#38BDF8"/>
+            <circle cx="154" cy="120" r="8" fill="#A78BFA"/>
+          </svg>
+        </div>
+        <h2 class="done-title">おわり！ ありがとう！</h2>
+        <p id="done-summary" class="done-summary"></p>
+        <p id="done-notice" class="done-notice hidden"></p>
+        <button id="btn-restart" class="btn btn-primary btn-large" type="button">
+          <span aria-hidden="true">🏠</span>
+          <span>はじめ の がめん に もどる</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="data/thumbnails.js"></script>
+  <script src="js/handwriting.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
